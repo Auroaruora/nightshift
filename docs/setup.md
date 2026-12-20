@@ -49,7 +49,7 @@ Export from Blender first (see below). The OBJ files in `assets/models/` and `as
 ```bash
 cmake -S . -B build-debug
 cmake --build build-debug
-./build-debug/greybox
+./build-debug/nightshift
 ```
 
 The Debug panel starts floating. Drag it outside the game window and it becomes its own window, so screen recordings of the game window leave it out.
@@ -59,33 +59,33 @@ Release build, without the debug tools:
 ```bash
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release
-./build-release/greybox
+./build-release/nightshift
 ```
 
 ## Download a build
 
 Every push builds the game on GitHub for macOS, Linux and Windows, and packages a Debug and a Release version of each, with the exported models included.
 
-1. On the repository page, open **Actions**, pick a run, and download the package you want under **Artifacts**, for example `greybox-debug-macos` (kept for 14 days).
+1. On the repository page, open **Actions**, pick a run, and download the package you want under **Artifacts**, for example `nightshift-debug-macos` (kept for 14 days).
 2. Unzip it, then unzip the `.zip` inside.
 3. Start the game.
 
 macOS: the game isn't signed, so let macOS run it first.
 
 ```bash
-xattr -dr com.apple.quarantine greybox-debug
-./greybox-debug/greybox
+xattr -dr com.apple.quarantine nightshift-debug
+./nightshift-debug/nightshift
 ```
 
 Linux:
 
 ```bash
-./greybox-debug/greybox
+./nightshift-debug/nightshift
 ```
 
-Windows: double-click `greybox-debug\greybox.exe`. If Windows warns that it protected your PC, click **More info**, then **Run anyway**.
+Windows: double-click `nightshift-debug\nightshift.exe`. If Windows warns that it protected your PC, click **More info**, then **Run anyway**.
 
-Use `greybox-release` instead of `greybox-debug` for the Release version.
+Use `nightshift-release` instead of `nightshift-debug` for the Release version.
 
 ## Export from Blender
 

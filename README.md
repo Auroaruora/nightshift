@@ -4,7 +4,7 @@
 
 **A small scene about working late, rendered in a custom C++ / OpenGL engine.**
 
-[Demo video](https://www.youtube.com/watch?v=zPgt44rmHqQ&t=2024s) · [Download](https://github.com/Auroaruora/greybox/releases/latest) · [How a frame is drawn](docs/architecture.md)
+[Demo video](https://www.youtube.com/watch?v=zPgt44rmHqQ&t=2007s) · [Download](https://github.com/Auroaruora/nightshift/releases/latest) · [How a frame is drawn](docs/architecture.md)
 
 </div>
 
@@ -45,8 +45,8 @@ Every post-processing pass and lighting state can be tuned live from ImGui debug
 Requires CMake 3.16+, a C++20 compiler and Blender 4.5 (to export the models).
 
 ```bash
-git clone --recursive https://github.com/Auroaruora/greybox
-cd greybox
+git clone --recursive https://github.com/Auroaruora/nightshift
+cd nightshift
 
 # Export the models from Blender (macOS path shown; use your Blender executable elsewhere)
 /Applications/Blender.app/Contents/MacOS/Blender -b --python blender/tools/export_assets.py
@@ -54,7 +54,7 @@ cd greybox
 # Build and run
 cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release
-./build-release/greybox
+./build-release/nightshift
 ```
 
 What each step does, the Debug build with its tools, and prebuilt packages: [docs/setup.md](docs/setup.md).

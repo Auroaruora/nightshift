@@ -95,33 +95,33 @@ jobs:
       - name: Package
         run: |
           for config in debug release; do
-            folder="package/greybox-$config"
+            folder="package/nightshift-$config"
             mkdir -p "$folder"
             if [ "${{ matrix.platform }}" = "windows" ]; then
               if [ "$config" = "debug" ]; then output=Debug; else output=Release; fi
-              cp "build-$config/$output/greybox.exe" "$folder/"
+              cp "build-$config/$output/nightshift.exe" "$folder/"
             else
-              cp "build-$config/greybox" "$folder/"
+              cp "build-$config/nightshift" "$folder/"
             fi
             cp -R assets "$folder/assets"
-            archive="greybox-$config-${{ matrix.platform }}.zip"
+            archive="nightshift-$config-${{ matrix.platform }}.zip"
             case "${{ matrix.platform }}" in
               macos) ditto -c -k --keepParent "$folder" "$archive" ;;
-              linux) (cd package && zip -qry "../$archive" "greybox-$config") ;;
-              windows) (cd package && 7z a -tzip "../$archive" "greybox-$config" > /dev/null) ;;
+              linux) (cd package && zip -qry "../$archive" "nightshift-$config") ;;
+              windows) (cd package && 7z a -tzip "../$archive" "nightshift-$config" > /dev/null) ;;
             esac
           done
 
       - name: Upload Debug
         uses: actions/upload-artifact@v4
         with:
-          name: greybox-debug-${{ matrix.platform }}
-          path: greybox-debug-${{ matrix.platform }}.zip
+          name: nightshift-debug-${{ matrix.platform }}
+          path: nightshift-debug-${{ matrix.platform }}.zip
           retention-days: 14
 
       - name: Upload Release
         uses: actions/upload-artifact@v4
         with:
-          name: greybox-release-${{ matrix.platform }}
-          path: greybox-release-${{ matrix.platform }}.zip
+          name: nightshift-release-${{ matrix.platform }}
+          path: nightshift-release-${{ matrix.platform }}.zip
           retention-days: 14
