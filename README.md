@@ -22,9 +22,9 @@ A reversible camera tour from the desk, through the monitor, onto the hill and b
 
 ### A day on the hill
 
-<img src="docs/media/day.jpg" alt="The village from pre-dawn to blue hour" width="100%">
+<img src="docs/media/day.webp" alt="The village from first light to blue hour" width="100%">
 
-13 lighting states, from pre-dawn to blue hour, switchable at runtime.
+A day from first light to blue hour. The engine blends between lighting states (sky, ambient, toon shade, and the sun's color and direction), so shadows sweep across the hill as the sun moves.
 
 ### Color grading
 
